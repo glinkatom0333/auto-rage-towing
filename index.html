@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Rage Towing &amp; Recovery | 24/7 Towing</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Montserrat:wght@500;700;800&family=Lora:ital@0;1&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--dark:#2e3136;--darker:#1f2125;--yellow:#fcd535;--grey:#f3f4f6;--ink:#222;--muted:#4b4f55}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:56px}
+  body{font-family:"Open Sans",Helvetica,Arial,sans-serif;color:var(--ink);font-size:14.5px;line-height:1.7;background:#fff}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:Montserrat,Arial,sans-serif;font-weight:700;line-height:1.2}
+  .btn{display:inline-block;background:var(--yellow);color:var(--ink);font-family:Montserrat;font-weight:700;font-size:14px;letter-spacing:.04em;padding:16px 28px;border:0;border-radius:2px;cursor:pointer}
+  .script{font-family:"Kaushan Script",cursive}
+
+  header{position:sticky;top:0;z-index:40;background:var(--dark);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+  header .script{color:var(--yellow);font-size:19px}
+  .burger{width:38px;height:36px;background:var(--yellow);border:0;border-radius:3px;display:grid;place-items:center;cursor:pointer}
+  .menu{display:none;position:fixed;top:56px;left:0;right:0;z-index:39;background:var(--dark);padding:6px 20px 16px}
+  .menu.open{display:block}
+  .menu a{display:block;color:#fff;font-family:Montserrat;font-weight:500;padding:12px 0;border-bottom:1px solid #3d4147}
+
+  /* hero */
+  .hero{position:relative;min-height:600px;color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:flex-start;padding-top:56px!important;align-items:center;padding:50px 16px;overflow:hidden;background:#15171a}
+  .hero svg.bg{position:absolute;inset:0;width:100%;height:100%}
+  .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.1) 60%,rgba(0,0,0,.25))}
+  .hero>*:not(.bg){position:relative;z-index:1}
+  .hero .script{font-size:20px;margin-bottom:24px}
+  .hero h1{font-size:38px;font-weight:800;letter-spacing:.01em;margin-bottom:26px}
+
+  /* intro */
+  .intro{background:var(--grey);padding:46px 20px;text-align:center}
+  .intro h2{font-size:18px;font-weight:700;margin-bottom:16px;text-transform:uppercase}
+  .intro p{color:var(--muted);max-width:820px;margin:0 auto}
+  .feats{display:grid;gap:40px;margin-top:44px}
+  .feat .ic{width:70px;height:70px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;margin:0 auto 16px}
+  .feat h3{font-size:17px;margin-bottom:10px}
+  .feat p{font-size:13.5px}
+
+  /* estimate */
+  .est{background:var(--dark);color:#fff;text-align:center;padding:46px 20px}
+  .est h2{font-size:24px;font-weight:800;margin-bottom:12px}
+  .est p.i{font-family:Lora,serif;font-style:italic;color:#c9ccd1;font-size:13.5px;margin-bottom:26px}
+  .est form{max-width:420px;margin:0 auto;display:grid;gap:14px}
+  .est select,.est input{width:100%;padding:16px 14px;font:inherit;font-size:16px;border:0;border-radius:3px;background:#fff;color:#444}
+  .est select:disabled,.est input.dim{background:#e9eaec}
+  .est .btn{justify-self:center;margin-top:8px}
+
+  /* services */
+  .services{padding:46px 20px;text-align:center;background:
+     repeating-linear-gradient(100deg,rgba(255,255,255,.0) 0 18px,rgba(255,255,255,.35) 18px 20px),
+     linear-gradient(180deg,#e9e2da,#ddd4c9)}
+  .services h2{font-size:24px;font-weight:800;margin-bottom:6px}
+  .services p.i{font-family:Lora,serif;font-style:italic;color:var(--muted);margin-bottom:28px}
+  .tiles{display:grid;gap:22px;max-width:1100px;margin:0 auto}
+  .tile{position:relative;height:200px;border-radius:2px;overflow:hidden;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+  .tile svg{position:absolute;width:62%;height:auto;opacity:.5}
+  .tile:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35)}
+  .tile span{position:relative;z-index:1;color:#fff;font-family:Montserrat;font-weight:500;font-size:22px;line-height:1.35;padding:0 22px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+  .t1{background:linear-gradient(135deg,#3b4a5c,#15202c)}
+  .t2{background:linear-gradient(135deg,#5a4a3a,#1d1814)}
+  .t3{background:linear-gradient(135deg,#6b4a3a,#24140e)}
+  .t4{background:linear-gradient(135deg,#4c5157,#1b1d20)}
+  .t5{background:linear-gradient(135deg,#7a5a1a,#2a1e08)}
+  .t6{background:linear-gradient(135deg,#3f4248,#131416)}
+  .t7{background:linear-gradient(135deg,#3a3f52,#121420)}
+  .t8{background:linear-gradient(135deg,#2f4a44,#0f1a18)}
+
+  /* about */
+  .about{background:var(--dark);color:#fff;padding:50px 20px;text-align:center}
+  .about h2{font-size:24px;font-weight:800}
+  .about p.i{font-family:Lora,serif;font-style:italic;color:#c9ccd1;margin:4px 0 24px}
+  .about .body{max-width:820px;margin:0 auto;text-align:left;color:#e3e5e8}
+  .about .body p{margin-bottom:14px}
+  .cards{display:flex;justify-content:center;gap:10px;margin-top:20px}
+  .cards span{width:46px;height:30px;border-radius:4px;background:#fff;display:grid;place-items:center;font-family:Montserrat;font-weight:800;font-size:10px;color:#1a1f71}
+  .cards span:nth-child(2){color:#eb001b}.cards span:nth-child(3){color:#2e77bc}.cards span:nth-child(4){color:#f48120}
+
+  /* testimonials */
+  .test{background:var(--grey);padding:50px 20px;text-align:center}
+  .test h2{font-size:24px;font-weight:800}
+  .test p.i{font-family:Lora,serif;font-style:italic;color:var(--muted);margin:4px 0 26px}
+  .tgrid{display:grid;gap:20px;max-width:1100px;margin:0 auto}
+  .tc{background:#fff;padding:26px 22px;border-top:4px solid var(--yellow);text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .tc .who{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .tc .av{width:46px;height:46px;border-radius:50%;background:var(--dark);color:var(--yellow);display:grid;place-items:center;font-family:Montserrat;font-weight:700}
+  .tc b{font-family:Montserrat;display:block}
+  .tc small{color:var(--muted);font-family:Lora,serif;font-style:italic}
+  .tc p{color:var(--muted);font-size:14px}
+  .test .end{margin-top:26px;color:var(--muted)}
+  .note{font-size:11.5px;color:#8a8f96;margin-top:8px}
+
+  /* contact */
+  .contact{padding:50px 20px;text-align:center}
+  .contact h2{font-size:24px;font-weight:800}
+  .contact p.i{font-family:Lora,serif;font-style:italic;color:var(--muted);margin:4px 0 24px}
+  .contact form{max-width:520px;margin:0 auto;display:grid;gap:14px;text-align:left}
+  .contact input,.contact textarea{width:100%;padding:14px;font:inherit;font-size:16px;border:1px solid #cfd2d6;border-radius:3px}
+  .contact .btn{justify-self:center;margin-top:6px}
+
+  footer{background:var(--darker);color:#c9ccd1;text-align:center;padding:36px 20px 28px}
+  footer .script{color:var(--yellow);font-size:24px;margin-bottom:12px}
+  footer .social{display:flex;justify-content:center;gap:16px;margin:16px 0}
+  footer small{font-size:12.5px}
+
+  @media(min-width:860px){
+    .hero{min-height:720px}.hero h1{font-size:64px}
+    .feats{grid-template-columns:repeat(3,1fr)}
+    .tiles{grid-template-columns:repeat(4,1fr)}
+    .tgrid{grid-template-columns:repeat(3,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="rotor" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#8d8f93"/><circle cx="100" cy="100" r="88" fill="none" stroke="#5d5f63" stroke-width="2"/><circle cx="100" cy="100" r="74" fill="#77797d"/><g fill="#5a5c60"><circle cx="100" cy="40" r="5"/><circle cx="142" cy="58" r="5"/><circle cx="160" cy="100" r="5"/><circle cx="142" cy="142" r="5"/><circle cx="100" cy="160" r="5"/><circle cx="58" cy="142" r="5"/><circle cx="40" cy="100" r="5"/><circle cx="58" cy="58" r="5"/></g><circle cx="100" cy="100" r="40" fill="#4a4c50"/><circle cx="100" cy="100" r="16" fill="#2a2c30"/><g fill="#9b9da1"><circle cx="100" cy="76" r="6"/><circle cx="123" cy="93" r="6"/><circle cx="114" cy="120" r="6"/><circle cx="86" cy="120" r="6"/><circle cx="77" cy="93" r="6"/></g><path d="M150 30 a92 92 0 0 1 40 50 l-30 10 a60 60 0 0 0 -26 -34z" fill="#b84a2a"/></symbol>
+    <symbol id="wrench" viewBox="0 0 64 64"><path d="M44 6a14 14 0 00-13 19L8 48a5 5 0 007 7l23-23A14 14 0 0058 20l-8 8-8-2-2-8 8-8a14 14 0 00-4-4z" fill="#ddd"/></symbol>
+    <symbol id="bulb" viewBox="0 0 64 64"><path d="M32 6a18 18 0 00-10 33v7h20v-7A18 18 0 0032 6z" fill="#fcd535"/><rect x="22" y="48" width="20" height="5" fill="#ddd"/><rect x="25" y="55" width="14" height="4" fill="#ddd"/></symbol>
+    <symbol id="engine" viewBox="0 0 64 64"><path d="M10 24h8v-6h18v6h8l6 6h6v16h-6l-6 6H18l-8-8z" fill="#ddd"/><rect x="22" y="12" width="12" height="6" fill="#ddd"/></symbol>
+    <symbol id="plug" viewBox="0 0 64 64"><rect x="28" y="4" width="8" height="12" fill="#ddd"/><rect x="24" y="16" width="16" height="22" rx="2" fill="#fff"/><path d="M26 38h12l-2 8h-8z" fill="#ddd"/><path d="M32 46v10" stroke="#ddd" stroke-width="4"/></symbol>
+    <symbol id="tow" viewBox="0 0 64 64"><path d="M4 40V26h20l6-8h14l8 12h8v10z" fill="#ddd"/><circle cx="16" cy="44" r="6" fill="#fcd535"/><circle cx="48" cy="44" r="6" fill="#fcd535"/></symbol>
+    <symbol id="wheel" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#ddd" stroke-width="6"/><circle cx="32" cy="32" r="6" fill="#ddd"/><path d="M32 8v18M32 38v18M8 32h18M38 32h18" stroke="#ddd" stroke-width="4"/></symbol>
+    <symbol id="door" viewBox="0 0 64 64"><path d="M8 42l8-16h30l10 16v10H8z" fill="#ddd"/><path d="M18 28h12v12H14zM34 28h10l6 12H34z" fill="#555"/><circle cx="18" cy="52" r="6" fill="#fcd535"/><circle cx="46" cy="52" r="6" fill="#fcd535"/></symbol>
+    <symbol id="scan" viewBox="0 0 64 64"><rect x="12" y="6" width="40" height="52" rx="6" fill="#ddd"/><rect x="18" y="12" width="28" height="22" rx="2" fill="#1b3a2a"/><path d="M20 26l6-6 6 8 6-10 6 6" stroke="#5be08a" stroke-width="2" fill="none"/><circle cx="24" cy="44" r="4" fill="#fcd535"/><circle cx="40" cy="44" r="4" fill="#888"/></symbol>
+    <symbol id="truck" viewBox="0 0 220 110"><path d="M6 78V58h52l12-22h40l10 22h96v20z" fill="#fcd535"/><path d="M76 40h30l8 18H70z" fill="#9fc3e0"/><rect x="120" y="50" width="94" height="10" fill="#3a3d42"/><path d="M200 50l14-34 6 3-12 31" fill="#555"/><path d="M214 18v26" stroke="#ddd" stroke-width="2"/><path d="M210 44c0 6 8 6 8 0" stroke="#ddd" stroke-width="3" fill="none"/><rect x="6" y="66" width="210" height="6" fill="#d4b020"/><g fill="#1a1a1a"><circle cx="40" cy="82" r="14"/><circle cx="150" cy="82" r="14"/><circle cx="184" cy="82" r="14"/></g><g fill="#888"><circle cx="40" cy="82" r="6"/><circle cx="150" cy="82" r="6"/><circle cx="184" cy="82" r="6"/></g><rect x="24" y="60" width="16" height="5" fill="#ff6a00"/></symbol>
+    <symbol id="flatbed" viewBox="0 0 64 64"><path d="M4 42V30h12l4-8h10l4 8h26v12z" fill="#ddd"/><path d="M34 30l20-10h6v6l-20 4z" fill="#fcd535"/><circle cx="14" cy="46" r="6" fill="#fcd535"/><circle cx="48" cy="46" r="6" fill="#fcd535"/></symbol>
+    <symbol id="hook" viewBox="0 0 64 64"><path d="M32 4v26" stroke="#ddd" stroke-width="4"/><circle cx="32" cy="8" r="4" fill="#fcd535"/><path d="M32 30c-12 0-16 10-16 16a14 14 0 0028 0" stroke="#ddd" stroke-width="6" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="battery" viewBox="0 0 64 64"><rect x="8" y="18" width="48" height="34" rx="4" fill="#ddd"/><rect x="16" y="12" width="8" height="6" fill="#ddd"/><rect x="40" y="12" width="8" height="6" fill="#ddd"/><path d="M34 22l-10 16h8l-4 12 12-18h-8l4-10z" fill="#fcd535"/></symbol>
+    <symbol id="key" viewBox="0 0 64 64"><circle cx="20" cy="32" r="12" fill="none" stroke="#ddd" stroke-width="6"/><path d="M32 32h26M48 32v10M56 32v8" stroke="#ddd" stroke-width="6"/><circle cx="20" cy="32" r="4" fill="#fcd535"/></symbol>
+    <symbol id="crash" viewBox="0 0 64 64"><path d="M6 44l6-14h22l8 10h14v8H6z" fill="#ddd"/><path d="M40 14l4 8 8-4-2 9 9 2-8 5" fill="none" stroke="#fcd535" stroke-width="3"/><circle cx="16" cy="48" r="5" fill="#fcd535"/><circle cx="46" cy="48" r="5" fill="#fcd535"/></symbol>
+    <symbol id="fuel" viewBox="0 0 64 64"><rect x="12" y="10" width="28" height="46" rx="3" fill="#ddd"/><rect x="17" y="16" width="18" height="12" fill="#555"/><path d="M40 22h8l6 8v18a4 4 0 01-8 0V36h-6" stroke="#ddd" stroke-width="4" fill="none"/><path d="M26 36c-4 5-4 9 0 10 4-1 4-5 0-10z" fill="#fcd535"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <a href="#top" class="script">Auto Rage Towing &amp; Recovery</a>
+  <button class="burger" id="burger" aria-label="Menu"><svg width="18" height="14" viewBox="0 0 18 14" fill="#222"><rect width="18" height="2"/><rect y="6" width="18" height="2"/><rect y="12" width="18" height="2"/></svg></button>
+</header>
+<nav class="menu" id="menu">
+  <a href="#top">Home</a><a href="#estimate">Get a Quote</a><a href="#services">Services</a><a href="#about">About Us</a><a href="#testimonials">Testimonials</a><a href="#contact">Contact</a>
+</nav>
+
+<section class="hero" id="top">
+  <svg class="bg" viewBox="0 0 400 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><radialGradient id="lt" cx="30%" cy="30%" r="80%"><stop offset="0" stop-color="#4b4f55"/><stop offset="1" stop-color="#0e0f11"/></radialGradient></defs>
+    <rect width="400" height="560" fill="url(#lt)"/>
+    <g opacity=".25" fill="#fcd535"><circle cx="70" cy="80" r="40"/><circle cx="330" cy="70" r="26"/></g>
+    <path d="M0 470 L400 450 L400 560 L0 560Z" fill="#2a2d31"/>
+    <path d="M0 520 L400 500" stroke="#fcd535" stroke-width="4" stroke-dasharray="28 22"/>
+    <use href="#truck" x="30" y="330" width="340" height="170"/>
+    
+  </svg>
+  <div class="script">Auto Rage Towing &amp; Recovery</div>
+  <h1>24/7 TOWING &amp; RECOVERY.</h1>
+  <a href="#estimate" class="btn">GET A QUOTE</a>
+</section>
+
+<section class="intro">
+  <h2>Fast, reliable towing when you need it most.</h2>
+  <p>Breakdowns, accidents, and getting stuck never happen at a convenient time. That’s why our experienced drivers are on call around the clock, ready to get you and your vehicle where you need to go safely. From a quick jump start to heavy-duty recovery, we bring the right truck and the right equipment for the job — with honest pricing and no surprises. Our number one goal is getting you back on the road and back to your day, fast.</p>
+  <div class="feats">
+    <div class="feat"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M1 5h13v10H1zM14 8h5l3 4v3h-8z"/><circle cx="5" cy="17" r="2.2"/><circle cx="17.5" cy="17" r="2.2"/></svg></div><h3>Fast Response Times</h3><p>When you’re stranded, every minute counts. Our drivers are dispatched quickly to get to you as fast as possible, day or night.</p></div>
+    <div class="feat"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15v2h-2v-2c-1.7-.3-3-1.3-3-3h2c0 .8.9 1.3 2 1.3s2-.5 2-1.2c0-.8-.8-1.1-2.3-1.5C9.8 12.2 8 11.6 8 9.6c0-1.5 1.2-2.5 3-2.8V5h2v1.8c1.7.3 2.8 1.4 2.8 2.9h-2c0-.7-.8-1.2-1.8-1.2s-1.8.5-1.8 1.1c0 .7.8 1 2.3 1.4 1.9.5 3.7 1.1 3.7 3.2 0 1.6-1.3 2.6-3.2 2.8z"/></svg></div><h3>Affordable Rates</h3><p>Fair, upfront towing rates with no hidden fees. You’ll know the price before we hook up your vehicle.</p></div>
+    <div class="feat"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2"><path d="M4 12.5l5 5L20 6.5"/></svg></div><h3>Licensed &amp; Insured</h3><p>Our trained operators treat every vehicle like their own, and we’re fully licensed and insured for your peace of mind.</p></div>
+  </div>
+</section>
+
+<section class="est" id="estimate">
+  <h2>GET A TOWING<br>ESTIMATE</h2>
+  <p class="i">Enter your vehicle information below to get a towing estimate.</p>
+  <form onsubmit="event.preventDefault()">
+    <select aria-label="Car make"><option>Make</option><option>Acura</option><option>Audi</option><option>BMW</option><option>Buick</option><option>Cadillac</option><option>Chevrolet</option><option>Chrysler</option><option>Dodge</option><option>Ford</option><option>GMC</option><option>Honda</option><option>Hyundai</option><option>Infiniti</option><option>Jeep</option><option>Kia</option><option>Lexus</option><option>Mazda</option><option>Mercedes-Benz</option><option>Nissan</option><option>Ram</option><option>Subaru</option><option>Tesla</option><option>Toyota</option><option>Volkswagen</option><option>Volvo</option><option>Other</option></select>
+    <select aria-label="Car model" disabled><option>Model</option></select>
+    <input class="dim" placeholder="Year" aria-label="Car year">
+    <select aria-label="Service needed"><option>Service Needed</option><option>Towing</option><option>Flatbed Towing</option><option>Heavy-Duty Towing</option><option>Accident Recovery</option><option>Winch-Out / Recovery</option><option>Jump Start</option><option>Lockout</option><option>Flat Tire Change</option><option>Fuel Delivery</option></select>
+    <button class="btn">CONTINUE</button>
+  </form>
+</section>
+
+<section class="services" id="services">
+  <h2>SERVICES</h2>
+  <p class="i">Towing, recovery, and roadside help — whatever the situation.</p>
+  <div class="tiles">
+    <div class="tile t1"><svg><use href="#tow"/></svg><span>Light-Duty Towing</span></div>
+    <div class="tile t2"><svg><use href="#flatbed"/></svg><span>Flatbed Towing</span></div>
+    <div class="tile t3"><svg><use href="#hook"/></svg><span>Heavy-Duty Towing</span></div>
+    <div class="tile t4"><svg><use href="#crash"/></svg><span>Accident Recovery</span></div>
+    <div class="tile t5"><svg><use href="#hook"/></svg><span>Winch-Outs and Off-Road Recovery</span></div>
+    <div class="tile t6"><svg><use href="#battery"/></svg><span>Jump Starts</span></div>
+    <div class="tile t7"><svg><use href="#key"/></svg><span>Lockout Service</span></div>
+    <div class="tile t8"><svg><use href="#wheel"/></svg><span>Flat Tire Changes and Fuel Delivery</span></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2>ABOUT US</h2>
+  <p class="i">Who we are.</p>
+  <div class="body">
+    <p>Auto Rage Towing &amp; Recovery is a dependable towing and roadside assistance company built on one promise: when you call, we show up. Our experienced operators handle everything from everyday tows and jump starts to accidents and tough recoveries, with the equipment and know-how to do it safely.</p>
+    <p>We know being stranded is stressful, so we keep it simple — quick dispatch, clear upfront pricing, and careful handling of your vehicle from pickup to drop-off. Whether you’re broken down on the highway or stuck in a ditch, let us take care of it and get you moving again.</p>
+    <p style="text-align:center">We accept all major credit cards.</p>
+  </div>
+  <div class="cards"><span>VISA</span><span>MC</span><span>AMEX</span><span>DISC</span></div>
+</section>
+
+<section class="test" id="testimonials">
+  <h2>TESTIMONIALS</h2>
+  <p class="i">See what others are saying.</p>
+  <div class="tgrid">
+    <div class="tc"><div class="who"><div class="av">J</div><div><b>Sample Customer</b><small>Highway Breakdown</small></div></div><p>“Broke down on the highway late at night and they had a truck to me fast. The driver was friendly, careful with my car, and got me home safe.”</p></div>
+    <div class="tc"><div class="who"><div class="av">M</div><div><b>Sample Customer</b><small>Winch-Out</small></div></div><p>“Slid into a ditch in the rain and thought my day was ruined. They pulled me out without a scratch and the price was fair. Highly recommend.”</p></div>
+    <div class="tc"><div class="who"><div class="av">E</div><div><b>Sample Customer</b><small>Lockout</small></div></div><p>“Locked my keys in the car with my kids’ stuff inside. They showed up quick and had it open in minutes. Lifesavers!”</p></div>
+  </div>
+  <p class="end">These are just some of our many satisfied clients. What are you waiting for? Contact us now for fast, friendly towing.</p>
+  <p class="note">Sample testimonials for demo purposes</p>
+</section>
+
+<section class="contact" id="contact">
+  <h2>CONTACT US</h2>
+  <p class="i">Fill out the form below and we’ll get back to you as soon as possible.</p>
+  <form onsubmit="event.preventDefault()">
+    <input placeholder="Full Name"><input placeholder="Email Address"><input placeholder="Phone Number">
+    <textarea rows="4" placeholder="Message"></textarea>
+    <button class="btn">SEND MESSAGE</button>
+  </form>
+</section>
+
+<footer>
+  <div class="script">Auto Rage Towing &amp; Recovery</div>
+  <div class="social">
+    <a href="#" aria-label="Twitter"><svg width="18" height="18" viewBox="0 0 24 24" fill="#c9ccd1"><path d="M22 5.9c-.7.3-1.5.5-2.3.6.8-.5 1.5-1.3 1.8-2.2-.8.5-1.7.8-2.6 1a4 4 0 00-6.9 3.7A11.4 11.4 0 013.6 4.8a4 4 0 001.2 5.4c-.7 0-1.3-.2-1.8-.5 0 2 1.4 3.6 3.2 4a4 4 0 01-1.8.1 4 4 0 003.8 2.8A8.1 8.1 0 012 18.3 11.4 11.4 0 008.2 20c7.4 0 11.5-6.2 11.5-11.5v-.5c.8-.6 1.5-1.3 2-2.1z"/></svg></a>
+    <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="#c9ccd1"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0022 12z"/></svg></a>
+    <a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="#c9ccd1"><path d="M4.98 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
+  </div>
+  <small>Copyright © 2026 Auto Rage Towing &amp; Recovery. All Rights Reserved.</small>
+</footer>
+
+<script>
+  const m=document.getElementById('menu');
+  document.getElementById('burger').onclick=()=>m.classList.toggle('open');
+  m.querySelectorAll('a').forEach(a=>a.onclick=()=>m.classList.remove('open'));
+</script>
+</body>
+</html>
